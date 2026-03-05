@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scent Advisor · Kringle Candle Company — Shopify</title>
+<style>
+:root {
+  --bg:#f1f1f1;
+  --surface:#fff;
+  --surface-sub:#fafbfb;
+  --surface-hov:#f6f6f7;
+  --surface-sel:#f2f7fe;
+  --surface-ok:#f1f8f5;
+  --surface-warn:#fdf8ed;
+  --surface-crit:#fef6f5;
+  --text:#303030;
+  --text-sub:#616161;
+  --text-dis:#8c9196;
+  --text-ok:#008060;
+  --text-warn:#916a00;
+  --text-crit:#d72c0d;
+  --interactive:#005bd3;
+  --interactive-hov:#004299;
+  --primary:#008060;
+  --primary-hov:#006e52;
+  --border:#e3e3e3;
+  --border-sub:#ebebeb;
+  --icon:#5c5f62;
+  --focus:#005bd3;
+  --shadow-card:0 1px 2px rgba(0,0,0,.07),0 1px 3px rgba(0,0,0,.06);
+  --shadow-btn:0 1px 0 rgba(0,0,0,.05);
+  --r1:8px;--r2:12px;--r-full:9999px;
+  --font:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  --sidebar-w:240px;
+  --topbar-h:52px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:13px;line-height:1.43;-webkit-font-smoothing:antialiased}
+
+/* ══════════ TOP BAR ══════════ */
+.topbar{height:var(--topbar-h);background:#1a1a1a;display:flex;align-items:center;padding:0 12px;position:fixed;top:0;left:0;right:0;z-index:200}
+.tb-logo{margin-right:8px;display:flex;align-items:center}
+.tb-logo svg{width:26px;height:26px}
+.tb-search{flex:1;max-width:580px;margin:0 auto;height:32px;background:#303030;border:1px solid #505050;border-radius:8px;display:flex;align-items:center;padding:0 10px;gap:8px;color:#b0b0b0;font-size:13px;cursor:text}
+.tb-search svg{width:16px;height:16px;opacity:.6}
+.tb-search kbd{margin-left:auto;background:#404040;padding:1px 6px;border-radius:4px;font-size:11px;color:#999;font-family:inherit}
+.tb-right{display:flex;align-items:center;gap:4px;margin-left:auto}
+.tb-icon-btn{width:32px;height:32px;display:flex;align-items:center;justify-content:center;border-radius:8px;color:#b0b0b0;cursor:pointer;border:none;background:none}
+.tb-icon-btn:hover{background:#333}
+.tb-icon-btn svg{width:20px;height:20px}
+.tb-store{display:flex;align-items:center;gap:8px;padding:4px 8px;border-radius:8px;cursor:pointer;color:#fff;font-size:12.5px;font-weight:500}
+.tb-store:hover{background:#333}
+.tb-avatar{width:26px;height:26px;background:#36826c;border-radius:6px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:10px;font-weight:700}
+
+/* ══════════ SIDEBAR ══════════ */
+.sidebar{width:var(--sidebar-w);background:#f7f7f7;border-right:1px solid var(--border);position:fixed;top:var(--topbar-h);left:0;bottom:0;overflow-y:auto;z-index:100;padding:8px 0}
+.sb-item{display:flex;align-items:center;gap:8px;padding:6px 12px;margin:0 8px;border-radius:8px;font-size:13px;color:var(--text);cursor:pointer;text-decoration:none;transition:background .1s;font-weight:400;position:relative}
+.sb-item:hover{background:#ebebeb}
+.sb-item.active{background:#e3e3e3;font-weight:600}
+.sb-item svg{width:20px;height:20px;color:var(--icon);flex-shrink:0}
+.sb-item .sb-badge{margin-left:auto;background:#e3e3e3;padding:1px 7px;border-radius:10px;font-size:11px;font-weight:600;color:var(--text-sub)}
+.sb-divider{height:1px;background:var(--border);margin:8px 12px}
+.sb-section-label{padding:8px 20px 4px;font-size:12px;color:var(--text-sub);font-weight:500}
+/* App sub-nav items */
+.sb-app-header{display:flex;align-items:center;gap:8px;padding:6px 12px;margin:0 8px;border-radius:8px;font-size:13px;font-weight:600;color:var(--text);cursor:pointer}
+.sb-app-header:hover{background:#ebebeb}
+.sb-app-header .app-dot{width:20px;height:20px;background:linear-gradient(135deg,#1b2a4a,#2d4470);border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:10px;color:#fff}
+.sb-sub-item{display:block;padding:5px 12px 5px 48px;margin:0 8px;border-radius:8px;font-size:13px;color:var(--text-sub);cursor:pointer;text-decoration:none;transition:background .1s}
+.sb-sub-item:hover{background:#ebebeb;color:var(--text)}
+.sb-sub-item.active{background:#e3e3e3;color:var(--text);font-weight:600}
+
+/* ══════════ MAIN ══════════ */
+.main{margin-left:var(--sidebar-w);margin-top:var(--topbar-h);padding:24px 32px 64px;max-width:960px}
+
+/* ══════════ PAGE TITLE BAR ══════════ */
+.page-title-bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.ptb-left{display:flex;align-items:center;gap:12px}
+.ptb-icon{width:32px;height:32px;background:linear-gradient(135deg,#1b2a4a,#2d4470);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;color:#fff}
+.ptb-title{font-size:20px;font-weight:600;color:var(--text)}
+.ptb-actions{display:flex;gap:8px}
+.ptb-dots{width:32px;height:32px;display:flex;align-items:center;justify-content:center;border-radius:8px;cursor:pointer;border:none;background:none;color:var(--icon)}
+.ptb-dots:hover{background:var(--surface-hov)}
+
+/* ══════════ APP STATUS BAR ══════════ */
+.app-status-bar{display:flex;gap:0;background:var(--surface);border:1px solid var(--border);border-radius:var(--r2);margin-bottom:20px;overflow:hidden}
+.asb-item{flex:1;display:flex;align-items:center;gap:10px;padding:14px 20px}
+.asb-item+.asb-item{border-left:1px solid var(--border)}
+.asb-item svg{width:20px;height:20px;color:var(--icon)}
+.asb-label{font-size:13px;color:var(--text)}
+.asb-badge{display:inline-flex;padding:2px 8px;border-radius:var(--r-full);font-size:12px;font-weight:600}
+.asb-badge.on{background:#d4f5e6;color:#005c3e}
+.asb-badge.count{background:#d4f5e6;color:#005c3e}
+.asb-action{margin-left:auto;padding:5px 12px;border:1px solid var(--border);border-radius:8px;background:var(--surface);font-size:12px;cursor:pointer;color:var(--text);font-family:var(--font)}
+.asb-action:hover{background:var(--surface-hov)}
+
+/* ══════════ PAGE SECTIONS ══════════ */
+.page-section{display:none}
+.page-section.active{display:block}
+
+/* ══════════ CARDS ══════════ */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r2);margin-bottom:16px;overflow:hidden}
+.card-head{padding:16px 20px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border-sub)}
+.card-title{font-size:14px;font-weight:600}
+.card-body{padding:16px 20px}
+.card-section{padding:16px 20px}
+.card-section+.card-section{border-top:1px solid var(--border-sub)}
+.card-foot{padding:12px 20px;border-top:1px solid var(--border-sub);background:var(--surface-sub);display:flex;align-items:center;justify-content:flex-end;gap:8px}
+
+/* ══════════ METRICS ══════════ */
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.met{background:var(--surface);border:1px solid var(--border);border-radius:var(--r2);padding:16px 20px}
+.met-label{font-size:12px;color:var(--text-sub);margin-bottom:2px}
+.met-val{font-size:26px;font-weight:700;color:var(--text);line-height:1.2}
+.met-change{font-size:11.5px;margin-top:2px;font-weight:500}
+.met-change.up{color:var(--text-ok)}
+.met-change.down{color:var(--text-crit)}
+
+/* ══════════ BUTTONS ══════════ */
+.btn{display:inline-flex;align-items:center;gap:5px;padding:6px 12px;border-radius:8px;font-family:var(--font);font-size:12.5px;font-weight:500;cursor:pointer;border:1px solid var(--border);background:var(--surface);color:var(--text);box-shadow:var(--shadow-btn);transition:background .1s}
+.btn:hover{background:var(--surface-hov)}
+.btn svg{width:16px;height:16px}
+.btn-primary{background:var(--primary);color:#fff;border-color:transparent}
+.btn-primary:hover{background:var(--primary-hov)}
+.btn-plain{background:none;border:none;box-shadow:none;color:var(--interactive);padding:4px 6px;font-weight:500}
+.btn-plain:hover{text-decoration:underline;background:none}
+.btn-crit-plain{background:none;border:none;box-shadow:none;color:var(--text-crit);padding:4px 6px}
+.btn-ok-plain{background:none;border:none;box-shadow:none;color:var(--text-ok);padding:4px 6px}
+
+/* ══════════ FORMS ══════════ */
+.fg{margin-bottom:16px}
+.fg:last-child{margin-bottom:0}
+.fl{display:block;font-size:13px;font-weight:500;color:var(--text);margin-bottom:4px}
+.fh{font-size:12px;color:var(--text-sub);margin-top:4px;line-height:1.45}
+.fi{width:100%;padding:8px 12px;border:1px solid var(--border);border-radius:8px;font-family:var(--font);font-size:13px;color:var(--text);background:var(--surface);outline:none;transition:border .12s,box-shadow .12s}
+.fi:focus{border-color:var(--focus);box-shadow:0 0 0 2px rgba(0,91,211,.2)}
+.fi::placeholder{color:var(--text-dis)}
+.fi:disabled{background:var(--surface-sub);color:var(--text-dis);cursor:not-allowed}
+.ft{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:8px;font-family:'SF Mono',Menlo,monospace;font-size:12.5px;color:var(--text);background:var(--surface);outline:none;resize:vertical;line-height:1.6;transition:border .12s,box-shadow .12s}
+.ft:focus{border-color:var(--focus);box-shadow:0 0 0 2px rgba(0,91,211,.2)}
+.fs{width:100%;padding:8px 32px 8px 12px;border:1px solid var(--border);border-radius:8px;font-family:var(--font);font-size:13px;color:var(--text);background:var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M3 4.5L6 7.5L9 4.5' fill='none' stroke='%235c5f62' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 10px center;appearance:none;outline:none;cursor:pointer}
+.fs:focus{border-color:var(--focus);box-shadow:0 0 0 2px rgba(0,91,211,.2)}
+.fg-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.fg-row-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+
+/* ══════════ TOGGLE ══════════ */
+.tgl-wrap{display:flex;align-items:center;justify-content:space-between;padding:10px 0}
+.tgl-info{flex:1}
+.tgl-t{font-size:13px;font-weight:500}
+.tgl-d{font-size:12px;color:var(--text-sub);margin-top:1px}
+.tgl{width:36px;height:20px;background:#babec3;border-radius:10px;position:relative;cursor:pointer;transition:background .2s;flex-shrink:0;margin-left:16px;border:none}
+.tgl.on{background:var(--primary)}
+.tgl::after{content:'';position:absolute;top:2px;left:2px;width:16px;height:16px;background:#fff;border-radius:50%;transition:transform .2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.tgl.on::after{transform:translateX(16px)}
+
+/* ══════════ BADGES ══════════ */
+.badge{display:inline-flex;padding:2px 8px;border-radius:var(--r-full);font-size:11.5px;font-weight:500;line-height:1.5}
+.badge-ok{background:#d4f5e6;color:#005c3e}
+.badge-warn{background:#ffecc1;color:#573b00}
+.badge-crit{background:#fed3d1;color:#6b0f0a}
+.badge-info{background:#dbeafe;color:#1e40af}
+.badge-def{background:#e4e5e7;color:var(--text-sub)}
+
+/* ══════════ BANNER ══════════ */
+.banner{padding:12px 16px;border-radius:var(--r2);margin-bottom:16px;display:flex;gap:10px;align-items:flex-start;border:1px solid}
+.banner-ok{background:#f1f8f5;border-color:#b7e5d3}
+.banner-warn{background:#fdf8ed;border-color:#e1b878}
+.banner-info{background:#f0f5ff;border-color:#a4c3f7}
+.banner svg{width:20px;height:20px;flex-shrink:0;margin-top:1px}
+.banner-title{font-size:13px;font-weight:600;margin-bottom:1px}
+.banner-text{font-size:12.5px;color:var(--text-sub);line-height:1.45}
+
+/* ══════════ DATA TABLE ══════════ */
+.dt{width:100%;border-collapse:collapse}
+.dt th{text-align:left;padding:8px 16px;font-size:12px;font-weight:500;color:var(--text-sub);border-bottom:1px solid var(--border-sub);background:var(--surface-sub)}
+.dt td{padding:10px 16px;font-size:13px;border-bottom:1px solid var(--border-sub);vertical-align:middle}
+.dt tr:hover td{background:var(--surface-hov)}
+.dt .pc{display:flex;align-items:center;gap:10px}
+.dt .pt{width:36px;height:36px;border-radius:6px;background:var(--surface-sub);border:1px solid var(--border-sub);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.dt .pn{font-weight:500;color:var(--text)}
+.dt .pm{font-size:11.5px;color:var(--text-sub)}
+.dt .row-excluded td{background:var(--surface-crit)}
+
+/* ══════════ PROGRESS ══════════ */
+.prog{height:8px;background:#e4e5e7;border-radius:4px;overflow:hidden}
+.prog-fill{height:100%;border-radius:4px;transition:width .5s}
+.prog-fill.g{background:var(--primary)}
+.prog-fill.y{background:#e5a500}
+.prog-fill.r{background:var(--text-crit)}
+
+/* ══════════ RANGE ══════════ */
+.rng-row{display:flex;align-items:center;gap:12px;padding:6px 0}
+.rng-label{width:120px;font-size:13px;font-weight:500;flex-shrink:0}
+.rng{flex:1;-webkit-appearance:none;height:6px;background:#e4e5e7;border-radius:3px;outline:none}
+.rng::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--interactive);cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.rng-val{width:28px;text-align:center;font-size:13px;font-weight:600;color:var(--interactive)}
+
+/* ══════════ STATUS DOT ══════════ */
+.sdot{width:8px;height:8px;border-radius:50%;display:inline-block}
+.sdot.g{background:var(--text-ok)}
+.sdot.y{background:#e5a500}
+
+/* ══════════ MINI CHART ══════════ */
+.chart{display:flex;align-items:flex-end;gap:3px;height:44px}
+.bar{flex:1;background:var(--interactive);border-radius:2px 2px 0 0;min-width:6px;opacity:.5;transition:opacity .15s}
+.bar:hover{opacity:.8}
+.bar:last-child{opacity:1;background:var(--primary)}
+</style>
+</head>
+<body>
+
+<!-- ══════════ TOPBAR ══════════ -->
+<div class="topbar">
+  <div class="tb-logo">
+    <svg viewBox="0 0 28 32" fill="none"><path d="M16.9 2.3c-.1-.1-.2-.2-.4-.2-.1 0-.3 0-.4.1l-2 .5-.5-1.3c-.3-.6-.7-.9-1.2-.9h-.2l-.7-.2c-.2-.3-.5-.5-.8-.7-.7 0-1.3.5-1.8 1.4l-1.9 5.2-.8.2s-1.2.4-1.2.4c-.4.1-.4.1-.5.5L3 19.7l14.2 2.5 3.1-19.6c0-.1-.1-.2-.2-.3h-3.2z" fill="#95BF47"/><path d="M16.5 2.2c-.1 0-.3 0-.4.1l-2 .5-.5-1.3c-.3-.6-.7-.9-1.2-.9l-.7-.2c-.2-.3-.5-.5-.8-.7-.7 0-1.3.5-1.8 1.4l-1.9 5.2-.8.2-1.2.4c-.4.1-.4.1-.5.5L3 19.7l10.4 2 3-19.2c0-.1-.1-.2-.2-.3" fill="#5E8E3E"/></svg>
+  </div>
+  <div class="tb-search">
+    <svg viewBox="0 0 20 20" fill="currentColor"><path d="M8 12a4 4 0 100-8 4 4 0 000 8zM13.7 12.3a6 6 0 10-1.4 1.4l3.5 3.5a1 1 0 001.4-1.4l-3.5-3.5z"/></svg>
+    Search
+    <kbd>⌘ K</kbd>
+  </div>
+  <div class="tb-right">
+    <button class="tb-icon-btn"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 2a6 6 0 00-6 6c0 1.9.6 3.2 1.3 4.2.4.6.9 1.1 1.2 1.6.2.3.4.5.5.8.1.2.2.5.2.9a.75.75 0 001.5 0c0-.6-.1-1-.3-1.4-.2-.4-.4-.7-.7-1-.4-.5-.8-1-1.2-1.5C6 10.8 5.5 9.7 5.5 8a4.5 4.5 0 019 0c0 1.7-.5 2.8-1 3.6-.4.5-.8 1-1.2 1.5-.3.3-.5.6-.7 1-.2.4-.3.8-.3 1.4a.75.75 0 001.5 0c0-.4.1-.7.2-.9.1-.3.3-.5.5-.8.3-.5.8-1 1.2-1.6C15.4 11.2 16 9.9 16 8a6 6 0 00-6-6zM8 17.5a.75.75 0 000 1.5h4a.75.75 0 000-1.5H8z"/></svg></button>
+    <button class="tb-icon-btn"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 2a6 6 0 016 6v1.8l1.4 3.1a.75.75 0 01-.68 1.1H3.28a.75.75 0 01-.68-1.1L4 9.8V8a6 6 0 016-6zm0 14.5a2.5 2.5 0 01-2.45-2h4.9A2.5 2.5 0 0110 16.5z"/></svg></button>
+    <div class="tb-store">
+      <div class="tb-avatar">KC</div>
+      Kringle Candle Company
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ SIDEBAR ══════════ -->
+<nav class="sidebar">
+  <a class="sb-item" href="#"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M9.3 2.6a1 1 0 011.4 0l6.3 6.1V16a2 2 0 01-2 2H5a2 2 0 01-2-2V8.7l6.3-6.1z"/></svg>Home</a>
+  <a class="sb-item" href="#"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M4 4a2 2 0 012-2h6l4 4v10a2 2 0 01-2 2H6a2 2 0 01-2-2V4z"/></svg>Orders<span class="sb-badge">448</span></a>
+  <a class="sb-item" href="#"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M9 3a1 1 0 012 0v2.3l1.6-.5a1 1 0 11.6 1.9L11 7.5v2l1.7 1a1 1 0 01-1 1.7L10 11.2l-1.7 1a1 1 0 01-1-1.7l1.7-1v-2L6.8 6.7a1 1 0 11.6-1.9L10 5.3V3z"/></svg>Products</a>
+  <a class="sb-item" href="#"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 4a3 3 0 100 6 3 3 0 000-6zM5 7a5 5 0 1110 0A5 5 0 015 7zm-2 9.5C3 14.6 4.6 13 6.5 13h7c1.9 0 3.5 1.6 3.5 3.5v.5a1 1 0 01-1 1H4a1 1 0 01-1-1v-.5z"/></svg>Customers</a>
+  <a class="sb-item" href="#"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zm0 5a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V9zm0 5a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1v-2z"/></svg>Content</a>
+  <a class="sb-item" href="#"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M5 4a2 2 0 00-2 2v8a2 2 0 002 2h10a2 2 0 002-2V6a2 2 0 00-2-2H5zm0 1.5h10a.5.5 0 01.5.5v.5l-5.5 3-5.5-3V6a.5.5 0 01.5-.5z"/></svg>Finance</a>
+  <a class="sb-item" href="#"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M4 6a1 1 0 011-1h10a1 1 0 011 1v.5H4V6zm0 2.5h12v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5zm3 2a1 1 0 100 2h2a1 1 0 100-2H7z"/></svg>Analytics</a>
+  <a class="sb-item" href="#"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M4.5 6a1.5 1.5 0 013 0v1h5V6a1.5 1.5 0 013 0v1h.5A2 2 0 0118 9v6a2 2 0 01-2 2H4a2 2 0 01-2-2V9a2 2 0 012-2h.5V6z"/></svg>Marketing</a>
+  <a class="sb-item" href="#"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M11 3a1 1 0 10-2 0v1.07A7 7 0 003 11a7 7 0 1014 0 7 7 0 00-6-6.93V3z"/></svg>Discounts</a>
+
+  <div class="sb-divider"></div>
+  <div class="sb-section-label">Sales channels ›</div>
+  <div class="sb-divider"></div>
+
+  <div class="sb-section-label">Apps ›</div>
+  <div class="sb-app-header" onclick="goPage('dashboard')">
+    <div class="app-dot">🕯</div>
+    Scent Advisor
+  </div>
+  <a class="sb-sub-item active" id="snav-dashboard" onclick="goPage('dashboard')">Dashboard</a>
+  <a class="sb-sub-item" id="snav-ai" onclick="goPage('ai')">AI Configuration</a>
+  <a class="sb-sub-item" id="snav-products" onclick="goPage('products')">Products</a>
+  <a class="sb-sub-item" id="snav-help" onclick="goPage('dashboard')">Help & Support</a>
+
+  <div class="sb-divider"></div>
+  <a class="sb-item" href="#" style="margin-top:auto"><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10.001 2.5A1.006 1.006 0 0010 2.5a7.5 7.5 0 100 15 7.5 7.5 0 000-15zm0 2a1.5 1.5 0 110 3 1.5 1.5 0 010-3zm3.7 7.095A4.496 4.496 0 0010 9.5a4.496 4.496 0 00-3.7 2.095A5.478 5.478 0 0010 12.5c1.39 0 2.674-.346 3.7-.905z"/></svg>Settings</a>
+</nav>
+
+<!-- ══════════ MAIN CONTENT ══════════ -->
+<div class="main">
+
+  <!-- Page Title Bar -->
+  <div class="page-title-bar">
+    <div class="ptb-left">
+      <div class="ptb-icon">🕯️</div>
+      <div class="ptb-title">Scent Advisor</div>
+    </div>
+    <div class="ptb-actions">
+      <button class="btn" onclick="window.open('#')">
+        <svg viewBox="0 0 20 20" fill="currentColor"><path d="M11 3a1 1 0 100 2h2.586l-6.293 6.293a1 1 0 101.414 1.414L15 6.414V9a1 1 0 102 0V4a1 1 0 00-1-1h-5z"/><path d="M5 5a2 2 0 00-2 2v8a2 2 0 002 2h8a2 2 0 002-2v-3a1 1 0 10-2 0v3H5V7h3a1 1 0 000-2H5z"/></svg>
+        View Advisor
+      </button>
+      <button class="ptb-dots">⋯</button>
+    </div>
+  </div>
+
+  <!-- App Status Bar -->
+  <div class="app-status-bar">
+    <div class="asb-item">
+      <svg viewBox="0 0 20 20" fill="currentColor"><path d="M17 9.5A7.5 7.5 0 119.5 2 7.5 7.5 0 0117 9.5zm-4.1-2.4a1 1 0 10-1.8-.8L9.4 10l-1.1-.4a1 1 0 10-.6 1.9l2 .7a1 1 0 001.2-.6l2-4.5z"/></svg>
+      <span class="asb-label">App embed status</span>
+      <span class="asb-badge on">ON</span>
+      <button class="asb-action">Disable app</button>
+    </div>
+    <div class="asb-item">
+      <svg viewBox="0 0 20 20" fill="currentColor"><path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v12a1 1 0 01-1 1H4a1 1 0 01-1-1V4zm2 1v10h10V5H5z"/></svg>
+      <span class="asb-label">Theme app blocks</span>
+      <span class="asb-badge count">1 active app blocks</span>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       DASHBOARD PAGE
+       ═══════════════════════════════════════════ -->
+  <div class="page-section active" id="page-dashboard">
+
+    <div class="banner banner-ok">
+      <svg viewBox="0 0 20 20" fill="#008060"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.7-9.3a1 1 0 00-1.4-1.4L9 10.6 7.7 9.3a1 1 0 00-1.4 1.4l2 2a1 1 0 001.4 0l4-4z"/></svg>
+      <div><div class="banner-title">Advisor is live and accepting conversations</div><div class="banner-text">LLM provider: Anthropic Claude · Avg response: 1.3s · Last sync: 4 min ago</div></div>
+    </div>
+
+    <div class="metrics">
+      <div class="met"><div class="met-label">Conversations today</div><div class="met-val">147</div><div class="met-change up">↑ 23% vs yesterday</div></div>
+      <div class="met"><div class="met-label">Completion rate</div><div class="met-val">72%</div><div class="met-change up">↑ 5pts vs last week</div></div>
+      <div class="met"><div class="met-label">Emails captured</div><div class="met-val">31</div><div class="met-change up">↑ 12% vs yesterday</div></div>
+      <div class="met"><div class="met-label">Advisor revenue (7d)</div><div class="met-val">$1,247</div><div class="met-change up">↑ 18% vs prior 7d</div></div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+
+      <div class="card">
+        <div class="card-head"><div class="card-title">System Health</div><span class="badge badge-ok">All normal</span></div>
+        <div class="card-section">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><div><div style="font-weight:500">LLM Latency (avg)</div><div style="font-size:11.5px;color:var(--text-sub)">Last hour</div></div><div style="display:flex;align-items:center;gap:6px"><span class="sdot g"></span><span style="font-size:18px;font-weight:700">1.3s</span></div></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><div><div style="font-weight:500">Active Provider</div><div style="font-size:11.5px;color:var(--text-sub)">Primary</div></div><span class="badge badge-info">Anthropic Claude</span></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><div><div style="font-weight:500">API Cost (MTD)</div><div style="font-size:11.5px;color:var(--text-sub)">March 2026</div></div><span style="font-size:16px;font-weight:600">$42.80</span></div>
+          <div style="display:flex;justify-content:space-between;align-items:center"><div><div style="font-weight:500">Product Sync</div><div style="font-size:11.5px;color:var(--text-sub)">503 products</div></div><span class="badge badge-ok">Synced</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><div class="card-title">Top Recommended (7d)</div><button class="btn-plain">View all</button></div>
+        <div class="card-section" style="padding:0">
+          <table class="dt"><thead><tr><th>Product</th><th>Shown</th><th>Clicked</th><th>CTR</th></tr></thead><tbody>
+            <tr><td><div class="pc"><div class="pt">🕯️</div><div><div class="pn">Amber Wood</div><div class="pm">Woody</div></div></div></td><td>312</td><td>89</td><td><span class="badge badge-ok">28.5%</span></td></tr>
+            <tr><td><div class="pc"><div class="pt">🕯️</div><div><div class="pn">Parisian Frost</div><div class="pm">Fresh</div></div></div></td><td>287</td><td>74</td><td><span class="badge badge-ok">25.8%</span></td></tr>
+            <tr><td><div class="pc"><div class="pt">🕯️</div><div><div class="pn">Beautiful Day</div><div class="pm">Floral</div></div></div></td><td>245</td><td>52</td><td><span class="badge badge-def">21.2%</span></td></tr>
+            <tr><td><div class="pc"><div class="pt">🕯️</div><div><div class="pn">Frosted Dawn</div><div class="pm">Clean</div></div></div></td><td>198</td><td>38</td><td><span class="badge badge-def">19.2%</span></td></tr>
+          </tbody></table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div class="card-title">Product Data Completeness</div><span class="badge badge-warn">Action needed</span></div>
+      <div class="card-body">
+        <div class="fg-row-3">
+          <div><div style="font-weight:500;margin-bottom:6px">Fully tagged</div><div style="font-size:24px;font-weight:700;color:var(--text-ok)">312</div><div class="prog" style="margin-top:6px"><div class="prog-fill g" style="width:62%"></div></div><div style="font-size:11.5px;color:var(--text-sub);margin-top:4px">62% of catalog</div></div>
+          <div><div style="font-weight:500;margin-bottom:6px">Partially tagged</div><div style="font-size:24px;font-weight:700;color:var(--text-warn)">118</div><div class="prog" style="margin-top:6px"><div class="prog-fill y" style="width:24%"></div></div><div style="font-size:11.5px;color:var(--text-sub);margin-top:4px">24% — missing 1–3 fields</div></div>
+          <div><div style="font-weight:500;margin-bottom:6px">Untagged</div><div style="font-size:24px;font-weight:700;color:var(--text-crit)">73</div><div class="prog" style="margin-top:6px"><div class="prog-fill r" style="width:14%"></div></div><div style="font-size:11.5px;color:var(--text-sub);margin-top:4px">14% — excluded from Advisor</div></div>
+        </div>
+      </div>
+      <div class="card-foot"><button class="btn">Download CSV Template</button><button class="btn btn-primary" onclick="goPage('products')">View Untagged Products →</button></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div class="card-title">Conversations — Last 14 Days</div></div>
+      <div class="card-body">
+        <div class="chart">
+          <div class="bar" style="height:35%"></div><div class="bar" style="height:42%"></div><div class="bar" style="height:38%"></div><div class="bar" style="height:55%"></div><div class="bar" style="height:48%"></div><div class="bar" style="height:30%"></div><div class="bar" style="height:25%"></div><div class="bar" style="height:60%"></div><div class="bar" style="height:72%"></div><div class="bar" style="height:65%"></div><div class="bar" style="height:78%"></div><div class="bar" style="height:70%"></div><div class="bar" style="height:85%"></div><div class="bar" style="height:92%"></div>
+        </div>
+        <div style="display:flex;justify-content:space-between;margin-top:6px;font-size:11px;color:var(--text-sub)"><span>Feb 20</span><span>Feb 24</span><span>Feb 28</span><span>Mar 3</span><span>Today</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       AI CONFIGURATION PAGE
+       ═══════════════════════════════════════════ -->
+  <div class="page-section" id="page-ai">
+
+    <div class="card">
+      <div class="card-head"><div class="card-title">LLM Provider</div><span class="badge badge-ok">Connected</span></div>
+      <div class="card-body">
+        <div class="fg-row">
+          <div class="fg"><label class="fl">Primary Provider</label><select class="fs"><option selected>Anthropic (Claude)</option><option>Google (Gemini)</option></select><div class="fh">Used for all customer conversations.</div></div>
+          <div class="fg"><label class="fl">Fallback Provider</label><select class="fs"><option>None</option><option selected>Google (Gemini)</option></select><div class="fh">Auto-activates if primary is down.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div class="card-title">API Keys</div></div>
+      <div class="card-section">
+        <div class="fg"><label class="fl">Anthropic API Key</label><div style="display:flex;gap:8px"><input type="password" class="fi" value="sk-ant-••••••••••••••••••••••KfN2" style="flex:1" readonly><button class="btn">Reveal</button><button class="btn">Test</button></div><div class="fh">Last tested: 2 hrs ago — <span style="color:var(--text-ok);font-weight:500">✓ Valid</span></div></div>
+      </div>
+      <div class="card-section">
+        <div class="fg"><label class="fl">Google Gemini API Key</label><div style="display:flex;gap:8px"><input type="password" class="fi" value="AIza••••••••••••••••••••w3Q" style="flex:1" readonly><button class="btn">Reveal</button><button class="btn">Test</button></div><div class="fh">Last tested: 1 day ago — <span style="color:var(--text-ok);font-weight:500">✓ Valid</span></div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div class="card-title">Model & Parameters</div></div>
+      <div class="card-body">
+        <div class="fg-row">
+          <div class="fg"><label class="fl">Anthropic Model</label><select class="fs"><option>claude-haiku-4-5-20251001</option><option selected>claude-sonnet-4-5-20250929</option><option>claude-opus-4-6</option></select><div class="fh">Sonnet recommended for quality/speed balance.</div></div>
+          <div class="fg"><label class="fl">Google Model</label><select class="fs"><option selected>gemini-2.0-flash</option><option>gemini-2.0-pro</option></select><div class="fh">Flash recommended for lower latency.</div></div>
+        </div>
+        <div class="fg-row-3" style="margin-top:16px">
+          <div class="fg"><label class="fl">Temperature</label><input type="number" class="fi" value="0.7" step="0.1" min="0" max="1"><div class="fh">0 = deterministic, 1 = creative</div></div>
+          <div class="fg"><label class="fl">Max Output Tokens</label><input type="number" class="fi" value="500"><div class="fh">Max response length per turn</div></div>
+          <div class="fg"><label class="fl">Timeout (seconds)</label><input type="number" class="fi" value="5"><div class="fh">Max wait before fallback</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div class="card-title">System Prompt</div><button class="btn-plain">Reset to default</button></div>
+      <div class="card-body">
+        <div class="fg"><label class="fl">AI Personality & Behavior Instructions</label><textarea class="ft" rows="14">You are Kringle Candle's Scent Advisor — a warm, knowledgeable fragrance expert.
+
+TONE: Friendly, warm, and genuinely enthusiastic about helping customers discover scents they'll love. You speak like a knowledgeable friend, not a salesperson.
+
+BEHAVIOR:
+- Interpret the customer's natural language descriptions and map them to scent attributes
+- Generate 3-4 contextual narrowing options based on their responses
+- When ready to recommend, return product matches with brief match explanations
+- Never invent products — only recommend from the provided product catalog
+- Never make health or medical claims about candle scents
+- If asked about competitors, redirect warmly to Kringle's offerings
+- Stay within the scope of fragrance discovery — redirect off-topic questions politely
+
+RESPONSE FORMAT: Always respond in structured JSON with message, options, extracted_preferences, confidence, and ready_to_recommend fields.
+
+LANGUAGE: Respond in the customer's selected language (English or Spanish). For Spanish, use natural Latin American Spanish.</textarea><div class="fh">This prompt defines AI behavior in every conversation. Changes take effect immediately.</div></div>
+      </div>
+      <div class="card-foot"><button class="btn">Discard</button><button class="btn btn-primary">Save Prompt</button></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div class="card-title">Language Settings</div></div>
+      <div class="card-body">
+        <div class="tgl-wrap"><div class="tgl-info"><div class="tgl-t">English</div><div class="tgl-d">Primary — always enabled</div></div><button class="tgl on" style="opacity:.6;cursor:default"></button></div>
+        <div class="tgl-wrap" style="border-top:1px solid var(--border-sub);padding-top:10px"><div class="tgl-info"><div class="tgl-t">Español (Spanish)</div><div class="tgl-d">Enable Spanish language support</div></div><button class="tgl on" onclick="this.classList.toggle('on')"></button></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div class="card-title">Safety & Rate Limiting</div></div>
+      <div class="card-body">
+        <div class="fg-row">
+          <div class="fg"><label class="fl">Max Messages per Session</label><input type="number" class="fi" value="20"><div class="fh">Prevents abuse and controls costs.</div></div>
+          <div class="fg"><label class="fl">Daily Cost Alert Threshold ($)</label><input type="number" class="fi" value="25"><div class="fh">Email alert if daily costs exceed this.</div></div>
+        </div>
+        <div class="tgl-wrap" style="margin-top:8px"><div class="tgl-info"><div class="tgl-t">Profanity Filter</div><div class="tgl-d">Block inappropriate language and redirect politely</div></div><button class="tgl on" onclick="this.classList.toggle('on')"></button></div>
+      </div>
+      <div class="card-foot"><button class="btn btn-primary">Save Configuration</button></div>
+    </div>
+
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       PRODUCTS PAGE
+       ═══════════════════════════════════════════ -->
+  <div class="page-section" id="page-products">
+
+    <div class="banner banner-info">
+      <svg viewBox="0 0 20 20" fill="#005bd3"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-11a1 1 0 10-2 0v4a1 1 0 002 0V7zm-1 8a1 1 0 100-2 1 1 0 000 2z"/></svg>
+      <div><div class="banner-title">503 products synced from Shopify</div><div class="banner-text">Last full sync: March 5, 2026 at 10:42 AM EST. Auto-synced via webhooks on every product update.</div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div class="card-title">Product Inclusion & Exclusions</div><div style="display:flex;gap:8px"><button class="btn">Import CSV</button><button class="btn btn-primary">+ Add Exclusion</button></div></div>
+      <div style="padding:10px 16px;border-bottom:1px solid var(--border-sub);display:flex;gap:10px;background:var(--surface-sub)">
+        <input class="fi" placeholder="Search products..." style="max-width:280px;padding:6px 10px;font-size:12.5px">
+        <select class="fs" style="max-width:150px;padding:6px 10px;font-size:12.5px"><option>All statuses</option><option>Included</option><option>Excluded</option></select>
+        <select class="fs" style="max-width:150px;padding:6px 10px;font-size:12.5px"><option>All families</option><option>Woody</option><option>Fresh</option><option>Floral</option><option>Sweet</option><option>Spicy</option><option>Clean</option></select>
+      </div>
+      <table class="dt"><thead><tr><th>Product</th><th>Scent Family</th><th>Data</th><th>Status</th><th></th></tr></thead><tbody>
+        <tr><td><div class="pc"><div class="pt">🕯️</div><div><div class="pn">Amber Wood</div><div class="pm">3-Wick · $26.99</div></div></div></td><td><span class="badge badge-def">Woody</span></td><td><span class="badge badge-ok">Complete</span></td><td><span class="badge badge-ok">Included</span></td><td><button class="btn-crit-plain">Exclude</button></td></tr>
+        <tr><td><div class="pc"><div class="pt">🕯️</div><div><div class="pn">Parisian Frost</div><div class="pm">Large Jar · $26.99</div></div></div></td><td><span class="badge badge-def">Fresh</span></td><td><span class="badge badge-ok">Complete</span></td><td><span class="badge badge-ok">Included</span></td><td><button class="btn-crit-plain">Exclude</button></td></tr>
+        <tr><td><div class="pc"><div class="pt">🕯️</div><div><div class="pn">Beautiful Day</div><div class="pm">3-Wick · $24.99</div></div></div></td><td><span class="badge badge-def">Floral</span></td><td><span class="badge badge-warn">Partial</span></td><td><span class="badge badge-ok">Included</span></td><td><button class="btn-crit-plain">Exclude</button></td></tr>
+        <tr><td><div class="pc"><div class="pt">🕯️</div><div><div class="pn">Frosted Dawn</div><div class="pm">Large Jar · $26.99</div></div></div></td><td><span class="badge badge-def">Clean</span></td><td><span class="badge badge-ok">Complete</span></td><td><span class="badge badge-ok">Included</span></td><td><button class="btn-crit-plain">Exclude</button></td></tr>
+        <tr class="row-excluded"><td><div class="pc"><div class="pt" style="opacity:.5">🕯️</div><div><div class="pn" style="opacity:.55">Cherry Blossom (Clearance)</div><div class="pm">DayLight · $5.99</div></div></div></td><td><span class="badge badge-def">Floral</span></td><td><span class="badge badge-ok">Complete</span></td><td><span class="badge badge-crit">Excluded</span></td><td><button class="btn-ok-plain">Include</button></td></tr>
+        <tr class="row-excluded"><td><div class="pc"><div class="pt" style="opacity:.5">🕯️</div><div><div class="pn" style="opacity:.55">Wholesale Sampler Pack</div><div class="pm">Bundle · $89.99</div></div></div></td><td><span class="badge badge-def">—</span></td><td><span class="badge badge-crit">No data</span></td><td><span class="badge badge-crit">Excluded</span></td><td><button class="btn-ok-plain">Include</button></td></tr>
+      </tbody></table>
+      <div class="card-foot" style="justify-content:space-between"><span style="font-size:12px;color:var(--text-sub)">Showing 6 of 503 products</span><div style="display:flex;gap:6px"><button class="btn" disabled>← Previous</button><button class="btn">Next →</button></div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div class="card-title">Featured Products</div><button class="btn">+ Pin Product</button></div>
+      <div class="card-body"><div class="fh" style="margin-bottom:12px">Featured products receive a scoring boost in recommendations. Use for seasonal launches and promotions.</div></div>
+      <table class="dt"><thead><tr><th>Product</th><th>Reason</th><th>Boost</th><th></th></tr></thead><tbody>
+        <tr><td><div class="pc"><div class="pt">🕯️</div><div><div class="pn">Amber Wood</div><div class="pm">Woody</div></div></div></td><td style="font-size:12px;color:var(--text-sub)">Spring launch — new arrival</td><td><span class="badge badge-info">+3 score</span></td><td><button class="btn-crit-plain">Unpin</button></td></tr>
+        <tr><td><div class="pc"><div class="pt">🕯️</div><div><div class="pn">Parisian Frost</div><div class="pm">Fresh</div></div></div></td><td style="font-size:12px;color:var(--text-sub)">Staff pick — March 2026</td><td><span class="badge badge-info">+3 score</span></td><td><button class="btn-crit-plain">Unpin</button></td></tr>
+      </tbody></table>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div class="card-title">Scoring Weights</div><button class="btn-plain">Reset to defaults</button></div>
+      <div class="card-body">
+        <div class="fh" style="margin-bottom:12px">Adjust how much each attribute influences product ranking. Higher = stronger influence.</div>
+        <div class="rng-row"><span class="rng-label">Scent Family</span><input type="range" class="rng" min="1" max="10" value="5" oninput="this.nextElementSibling.textContent=this.value"><span class="rng-val">5</span></div>
+        <div class="rng-row"><span class="rng-label">Mood</span><input type="range" class="rng" min="1" max="10" value="3" oninput="this.nextElementSibling.textContent=this.value"><span class="rng-val">3</span></div>
+        <div class="rng-row"><span class="rng-label">Season</span><input type="range" class="rng" min="1" max="10" value="2" oninput="this.nextElementSibling.textContent=this.value"><span class="rng-val">2</span></div>
+        <div class="rng-row"><span class="rng-label">Intensity</span><input type="range" class="rng" min="1" max="10" value="2" oninput="this.nextElementSibling.textContent=this.value"><span class="rng-val">2</span></div>
+        <div class="rng-row"><span class="rng-label">Occasion</span><input type="range" class="rng" min="1" max="10" value="1" oninput="this.nextElementSibling.textContent=this.value"><span class="rng-val">1</span></div>
+        <div class="rng-row"><span class="rng-label">Note Keywords</span><input type="range" class="rng" min="1" max="10" value="1" oninput="this.nextElementSibling.textContent=this.value"><span class="rng-val">1</span></div>
+      </div>
+      <div class="card-foot"><button class="btn">Discard</button><button class="btn btn-primary">Save Weights</button></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div class="card-title">Bulk Data Import</div></div>
+      <div class="card-body">
+        <div class="fh" style="margin-bottom:12px">Upload a CSV to bulk-update scent metafields. Download the template, fill in attributes, then upload.</div>
+        <div style="display:flex;gap:10px"><button class="btn">Download CSV Template</button><button class="btn btn-primary">Upload Completed CSV</button></div>
+        <div class="banner banner-warn" style="margin-top:16px;margin-bottom:0">
+          <svg viewBox="0 0 20 20" fill="#916a00"><path fill-rule="evenodd" d="M8.3 3.1c.7-1.4 2.7-1.4 3.4 0l5.6 9.9c.7 1.3-.2 3-1.7 3H4.4c-1.5 0-2.5-1.7-1.7-3l5.6-9.9zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z"/></svg>
+          <div><div class="banner-title">73 products need scent data</div><div class="banner-text">These products have no metafields and are excluded from recommendations. Download the template to tag them.</div></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+function goPage(name) {
+  document.querySelectorAll('.page-section').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+  document.querySelectorAll('.sb-sub-item').forEach(s => s.classList.remove('active'));
+  const nav = document.getElementById('snav-' + name);
+  if (nav) nav.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
